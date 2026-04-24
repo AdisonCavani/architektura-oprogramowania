@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Produktów</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 8px;
+            width: 300px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div class="filter-group">
+        <label for="filter">Produkt: </label>
+        <input type="text" id="filter" v-model="searchQuery" placeholder="Wpisz nazwę produktu...">
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nazwa produktu</th>
+                <th>Cena jednostkowa</th>
+                <th>Ilość</th>
+                <th>Wartość</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr v-for="product in filteredProducts" :key="product.name">
+                <td>{{ product.name }}</td>
+                <td>{{ product.price.toFixed(2) }} zł</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ (product.price * product.quantity).toFixed(2) }} zł</td>
+            </tr>
+            <tr v-if="filteredProducts.length === 0">
+                <td colspan="4" style="text-align: center;">Brak produktów pasujących do filtra.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const { createApp } = Vue;
+
+    createApp({
+        data() {
+            return {
+                searchQuery: '',
+                products: [
+                    { name: 'Chleb pszenny', price: 4.50, quantity: 2 },
+                    { name: 'Mleko 2%', price: 3.20, quantity: 5 },
+                    { name: 'Masło ekstra', price: 7.80, quantity: 1 },
+                    { name: 'Ser żółty Gouda', price: 12.50, quantity: 3 },
+                    { name: 'Ser żółty Edamski', price: 14.20, quantity: 2 },
+                    { name: 'Ser biały twarogowy', price: 6.50, quantity: 4 },
+                    { name: 'Szynka wiejska', price: 35.00, quantity: 0.5 },
+                    { name: 'Woda mineralna niegazowana', price: 1.80, quantity: 12 },
+                    { name: 'Woda mineralna gazowana', price: 1.80, quantity: 6 },
+                    { name: 'Sok pomarańczowy', price: 5.50, quantity: 3 },
+                    { name: 'Sok jabłkowy', price: 4.80, quantity: 4 },
+                    { name: 'Jabłka Ligol', price: 3.50, quantity: 2.5 },
+                    { name: 'Gruszki Konferencja', price: 5.80, quantity: 1.5 },
+                    { name: 'Czekolada mleczna', price: 4.20, quantity: 10 },
+                    { name: 'Czekolada gorzka', price: 4.50, quantity: 5 },
+                    { name: 'Kawa mielona 500g', price: 22.00, quantity: 2 },
+                    { name: 'Herbata czarna 100t', price: 15.00, quantity: 1 },
+                    { name: 'Jogurt naturalny', price: 1.90, quantity: 8 },
+                    { name: 'Jajka 10szt', price: 9.50, quantity: 3 }
+                ]
+            }
+        },
+        computed: {
+            filteredProducts() {
+                const query = this.searchQuery.toLowerCase();
+                return this.products.filter(product => 
+                    product.name.toLowerCase().includes(query)
+                );
+            }
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>

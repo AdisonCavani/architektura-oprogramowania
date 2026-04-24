@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMI</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 400px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f4f4f4;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .error {
+            color: #d9534f;
+            background-color: #f2dede;
+            border: 1px solid #ebccd1;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <h2>Kalkulator BMI</h2>
+    
+    <div class="input-group">
+        <label>Masa ciała (kg):</label>
+        <input type="number" v-model.number="inputWeight" placeholder="np. 70">
+    </div>
+
+    <div class="input-group">
+        <label>Wzrost (cm):</label>
+        <input type="number" v-model.number="inputHeight" placeholder="np. 175">
+    </div>
+
+    <button @click="calculate">BMI</button>
+
+    <div v-if="bmi" class="result">
+        Twoje BMI: {{ bmi }}
+    </div>
+    <div v-else-if="wasCalculated" class="result error">
+        błędne dane wejściowe
+    </div>
+</div>
+
+<script>
+    const { createApp } = Vue;
+
+    createApp({
+        data() {
+            return {
+                inputWeight: null,
+                inputHeight: null,
+                confirmedWeight: null,
+                confirmedHeight: null,
+                wasCalculated: false
+            }
+        },
+        methods: {
+            calculate() {
+                this.confirmedWeight = this.inputWeight;
+                this.confirmedHeight = this.inputHeight;
+                this.wasCalculated = true;
+            }
+        },
+        computed: {
+            bmi() {
+                if (this.confirmedWeight > 0 && this.confirmedHeight > 0) {
+                    const heightInMeters = this.confirmedHeight / 100;
+                    const result = this.confirmedWeight / (heightInMeters * heightInMeters);
+                    return result.toFixed(2);
+                }
+                return null;
+            }
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>

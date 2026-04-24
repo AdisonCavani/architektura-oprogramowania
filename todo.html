@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+        }
+        .title {
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        ol {
+            padding-left: 20px;
+            margin: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div class="title">Do wykonania</div>
+    <ol>
+        <li v-for="task in tasks" :key="task">
+            {{ task }}
+        </li>
+    </ol>
+</div>
+
+<script>
+    const { createApp } = Vue;
+
+    createApp({
+        data() {
+            return {
+                tasks: [
+                    'Purchase two tickets to cinema',
+                    'Go to the grocery store',
+                    'Clean the house',
+                    'Prepare dinner'
+                ]
+            }
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>
