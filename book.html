@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book</title>
+    <script src="https://unpkg.com/vue@3"></script>
+  </head>
+  <body>
+    <style>
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      form div {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        height: 36px;
+      }
+    </style>
+
+    <div id="app">
+      <h1>Dodaj książkę</h1>
+
+      <form @submit.prevent="saveBook">
+        <div>
+          <label for="title">Tytuł książki:</label>
+          <input id="title" type="text" v-model="title" />
+        </div>
+        <div>
+          <label for="authorFirstName">Imię autora:</label>
+          <input id="authorFirstName" type="text" v-model="authorFirstName" />
+        </div>
+        <div>
+          <label for="authorLastName">Nazwisko autora:</label>
+          <input id="authorLastName" type="text" v-model="authorLastName" />
+        </div>
+        <button type="submit">Zapisz</button>
+      </form>
+    </div>
+
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            title: "",
+            authorFirstName: "",
+            authorLastName: "",
+          };
+        },
+        methods: {
+          saveBook() {
+            console.log("Tytuł książki:", this.title);
+            console.log("Autor:", this.authorFirstName, this.authorLastName);
+          },
+        },
+      });
+
+      const mountedApp = app.mount("#app");
+    </script>
+  </body>
+</html>

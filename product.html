@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Receipt</title>
+    <script src="https://unpkg.com/vue@3"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 56px;
+        background: #e6e6e6;
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      .receipt {
+        white-space: pre;
+        font-size: 26px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <pre class="receipt">
+<b>RECEIPT</b>
+----------------
+Product: {{ product }}
+Unit Price: {{ unitPrice }} zł
+Quantity: {{ quantity }}
+Amount: {{ amount }} zł
+VAT Tax Rate: {{ vatRate }}%
+================
+<b>Total: {{ total }} zł</b>
+</pre>
+    </div>
+
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            product: "book",
+            unitPrice: 17,
+            quantity: 3,
+            vatRate: 23,
+          };
+        },
+        computed: {
+          amount() {
+            return this.unitPrice * this.quantity;
+          },
+          total() {
+            return (this.amount * (1 + this.vatRate / 100)).toFixed(2);
+          },
+        },
+      });
+
+      const mountedApp = app.mount("#app");
+    </script>
+  </body>
+</html>

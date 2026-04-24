@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <script src="https://unpkg.com/vue@3"></script>
+  </head>
+  <body>
+    <style>
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      form div {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        height: 36px;
+        width: 300px;
+      }
+    </style>
+
+    <div id="app">
+      <h1>Formularz Rejestracyjny</h1>
+      <form @submit.prevent>
+        <div>
+          <label for="fullName">Imię i nazwisko</label><br />
+          <input id="fullName" type="text" v-model.trim="fullName" />
+        </div>
+
+        <div>
+          <label for="email">E-mail</label><br />
+          <input id="email" type="email" v-model.trim="email" />
+        </div>
+
+        <div>
+          <label for="password">Hasło</label><br />
+          <input id="password" type="password" v-model="password" />
+        </div>
+
+        <div>
+          <label for="repeatPassword">Powtórz hasło</label><br />
+          <input id="repeatPassword" type="password" v-model="repeatPassword" />
+        </div>
+
+        <div>
+          <label>
+            <input type="checkbox" v-model="acceptedRules" /> Akceptuję
+            regulamin
+          </label>
+        </div>
+
+        <button type="submit" :disabled="!isFormValid">Zarejestruj</button>
+      </form>
+    </div>
+
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            fullName: "",
+            email: "",
+            password: "",
+            repeatPassword: "",
+            acceptedRules: false,
+          };
+        },
+        computed: {
+          isFormValid() {
+            const allFilled =
+              this.fullName !== "" &&
+              this.email !== "" &&
+              this.password !== "" &&
+              this.repeatPassword !== "";
+
+            const validEmail = this.email.includes("@");
+            const matchingPasswords = this.password === this.repeatPassword;
+
+            return (
+              allFilled && validEmail && matchingPasswords && this.acceptedRules
+            );
+          },
+        },
+      });
+
+      app.mount("#app");
+    </script>
+  </body>
+</html>
